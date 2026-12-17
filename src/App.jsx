@@ -21,23 +21,7 @@ export default function App() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '36px',
-                height: '36px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #e6006a, #027c7d)',
-                fontFamily: 'Montserrat, sans-serif',
-                fontWeight: 800,
-                fontSize: '14px',
-                color: '#fff',
-              }}
-            >
-              BB
-            </span>
+            
             <span
               style={{
                 fontFamily: 'Montserrat, sans-serif',
@@ -50,21 +34,8 @@ export default function App() {
               BEST<span style={{ color: '#e6006a' }}>BOOST</span>
             </span>
           </div>
-
-          <span
-            style={{
-              fontSize: '12px',
-              fontWeight: 600,
-              color: '#04a8aa',
-              background: 'rgba(2, 124, 125, 0.15)',
-              border: '1px solid rgba(2, 124, 125, 0.4)',
-              padding: '6px 12px',
-              borderRadius: '999px',
-            }}
-          >
-            Lab 1 • Initial Setup
-          </span>
         </div>
+
       </header>
 
       <main
