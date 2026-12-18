@@ -1,55 +1,20 @@
-import './styles/global.css';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Home from './pages/Home';
 
 export default function App() {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <header
-        style={{
-          padding: '16px 24px',
-          background: 'rgba(16, 19, 26, 0.78)',
-          backdropFilter: 'blur(18px)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1200px',
-            margin: '0 auto',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            
-            <span
-              style={{
-                fontFamily: 'Montserrat, sans-serif',
-                fontWeight: 800,
-                fontSize: '20px',
-                letterSpacing: '-0.02em',
-                color: '#fff',
-              }}
-            >
-              BEST<span style={{ color: '#e6006a' }}>BOOST</span>
-            </span>
-          </div>
-        </div>
-
-      </header>
-
-      <main
-        style={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '24px',
-          color: '#9ca3af',
-        }}
-      >
-        Проект «Best Boost» успешно инициализирован.
+    <div className="app-shell">
+      <div className="ambient" aria-hidden="true">
+        <span className="ambient-blob ambient-magenta" />
+        <span className="ambient-blob ambient-teal" />
+        <span className="ambient-grid" />
+      </div>
+      <Navbar />
+      <main id="main" className="app-main">
+        <Home />
       </main>
+      <Footer />
     </div>
   );
 }

@@ -1,0 +1,262 @@
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+.heroText { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.heroTitle { font-size: clamp(2.1rem, 6vw, 3.9rem); font-weight: 900; line-height: 1.08; }
+.heroLead { max-width: 560px; font-size: 17px; color: var(--text-muted); }
+.heroActions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  margin: 8px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  width: 100%;
+}
+.stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.stats dt { font-size: 13px; color: var(--text-muted); }
+.stats dd { margin: 0; font-family: var(--font-heading); font-weight: 800; font-size: 26px; }
+
+/* Карточка «живого» заказа */
+.live {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 0 60px rgba(230, 0, 106, 0.14), 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.liveHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.liveTag { font-size: 13px; color: var(--text-muted); }
+
+.online {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teal-bright);
+  background: rgba(4, 168, 170, 0.1);
+  border: 1px solid rgba(4, 168, 170, 0.35);
+  border-radius: 999px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--teal-bright);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(4, 168, 170, 0.7);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 9px rgba(4, 168, 170, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(4, 168, 170, 0); }
+}
+
+.liveGame { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+
+.liveRanks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+
+.liveArrow {
+  flex: 1;
+  min-width: 24px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+}
+
+.liveFoot { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.liveFoot > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.liveLabel { font-size: 13px; color: var(--text-muted); }
+.liveValue { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Секции ---------- */
+.section { padding-top: 72px; }
+
+.head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+.head p { max-width: 560px; color: var(--text-muted); }
+.headRow { flex-direction: row; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+.link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-bright);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(4, 168, 170, 0.4);
+  transition: color 0.2s, border-color 0.2s;
+}
+.link:hover { color: #fff; border-color: #fff; }
+
+/* ---------- Игры ---------- */
+.games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+.game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px;
+  text-align: left;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease, background 0.2s ease;
+}
+
+.game:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+
+.gameActive,
+.gameActive:hover {
+  background: rgba(230, 0, 106, 0.1);
+  border-color: var(--magenta);
+  box-shadow: 0 0 24px rgba(230, 0, 106, 0.4);
+}
+
+.gameCode {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  height: 36px;
+  padding: 0 8px;
+  margin-bottom: 8px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 14px;
+  background: rgba(4, 168, 170, 0.12);
+  border: 1px solid rgba(4, 168, 170, 0.35);
+  color: var(--teal-bright);
+  border-radius: 10px;
+}
+
+.gameName { font-weight: 700; font-size: 15px; }
+.gamePrice { font-size: 12px; color: var(--text-muted); }
+.gameCheck { position: absolute; top: 14px; right: 14px; color: var(--magenta); }
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.detailMain { display: flex; flex-direction: column; gap: 16px; }
+
+.ladder { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.rank {
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #d1d5db;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.rankEdge { color: #fff; border-color: rgba(4, 168, 170, 0.5); background: rgba(4, 168, 170, 0.1); }
+
+.detailSide { display: flex; flex-direction: column; gap: 8px; }
+.detailPrice { font-family: var(--font-heading); font-weight: 800; font-size: 2rem; margin-bottom: 8px; }
+
+/* ---------- Шаги ---------- */
+.steps { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.steps li { display: flex; }
+.step { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.step h3 { font-size: 1.1rem; }
+.step p { font-size: 14px; color: var(--text-muted); }
+
+.stepTop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+
+.stepNum {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  background: var(--magenta);
+  border-radius: 50%;
+  box-shadow: var(--glow);
+}
+
+.stepIcon { color: var(--text-muted); }
+
+/* ---------- Преимущества ---------- */
+.advantages { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.adv { display: flex; flex-direction: column; gap: 10px; }
+.adv p { font-size: 14px; color: var(--text-muted); }
+
+.advIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 6px;
+  color: var(--teal-bright);
+  background: rgba(2, 124, 125, 0.18);
+  border: 1px solid rgba(4, 168, 170, 0.4);
+  border-radius: 16px;
+  box-shadow: var(--glow-teal);
+}
+
+/* ---------- Отзывы ---------- */
+.reviews { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+/* ---------- CTA ---------- */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px 24px;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(230, 0, 106, 0.45);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 60px rgba(230, 0, 106, 0.12);
+}
+.cta h2 { margin-bottom: 8px; }
+.cta p { color: #d1d5db; }
+.cta strong { color: #fff; }
+
+/* ---------- Адаптив ---------- */
+@media (min-width: 640px) {
+  .games { grid-template-columns: repeat(3, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .reviews { grid-template-columns: repeat(2, 1fr); }
+  .detail { grid-template-columns: 1fr 280px; align-items: center; }
+  .cta { flex-direction: row; align-items: center; justify-content: space-between; padding: 40px; }
+}
+
+@media (min-width: 960px) {
+  .hero { grid-template-columns: 1.15fr 0.85fr; gap: 56px; padding-top: 32px; }
+  .advantages { grid-template-columns: repeat(3, 1fr); }
+  .reviews { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1100px) {
+  .games { grid-template-columns: repeat(6, 1fr); }
+  .steps { grid-template-columns: repeat(4, 1fr); }
+}

@@ -1,0 +1,81 @@
+.card { display: flex; flex-direction: column; gap: 18px; }
+
+.head { display: flex; align-items: center; gap: 12px; }
+
+.code {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 8px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13px;
+  background: rgba(4, 168, 170, 0.12);
+  border: 1px solid rgba(4, 168, 170, 0.35);
+  color: var(--teal-bright);
+  border-radius: 10px;
+}
+
+.title { display: flex; flex: 1; flex-direction: column; min-width: 0; line-height: 1.3; }
+.title h3 { font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.num { font-size: 12px; color: var(--text-muted); }
+
+.ranks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.15rem, 3.4vw, 1.5rem);
+  letter-spacing: -0.02em;
+}
+
+.arrow { flex: 1; min-width: 20px; max-width: 80px; height: 2px; background: rgba(255, 255, 255, 0.22); border-radius: 2px; }
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.meta div { display: flex; flex-direction: column-reverse; gap: 2px; min-width: 0; }
+.meta dt { font-size: 12px; color: var(--text-muted); }
+.meta dd { margin: 0; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta .price { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; }
+.person { color: var(--teal-bright); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.chip {
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #d1d5db;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.promo { color: #ff5fa8; border-color: rgba(230, 0, 106, 0.45); background: rgba(230, 0, 106, 0.1); }
+
+.comment {
+  padding: 10px 14px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid var(--teal);
+  border-radius: 0 10px 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+@media (min-width: 640px) {
+  .meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

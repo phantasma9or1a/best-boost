@@ -1,67 +1,29 @@
-# Best Boost
+# Best Boost — версия только с главной страницей
 
-Многостраничное SPA для заказа бустинга рейтинга в онлайн-играх: CS2, Dota 2, Deadlock, Valorant, League of Legends, Apex Legends.
-Эстетика Cyber-Esports / Dark Glassmorphism. Без бэкенда: все данные хранятся в `localStorage`.
+Упрощённая версия учебного проекта Best Boost. В приложении оставлена только главная страница: каталог игр с переключением выбранной игры, отображение рангов и стоимости, блоки преимуществ, этапов работы и отзывов.
 
 ## Запуск
 
+Требуется Node.js (рекомендуется актуальная LTS-версия).
+
 ```bash
 npm install
-npm run dev       # http://localhost:5173
-npm run build     # production-сборка в dist/
-npm run preview   # просмотр сборки
+npm run dev
 ```
 
-## Тестовые аккаунты (пароль для всех: `test1234`)
+Откройте адрес, который покажет Vite в терминале (обычно `http://localhost:5173`).
 
-| Роль    | Email             | Имя            | Куда попадает |
-|---------|-------------------|----------------|---------------|
-| Клиент  | client@test.ru    | AlexGamer      | `/dashboard`  |
-| Бустер  | booster@test.ru   | ProBooster_Pro | `/dashboard`  |
-| Админ   | admin@test.ru     | AdminMaster    | `/admin`      |
+## Проверка production-сборки
 
-На странице `/login` есть кнопки быстрого входа под каждой ролью. Кнопка «Сбросить демо-данные» в футере возвращает всё к начальному состоянию.
-
-## Стек и выбор стилизации
-
-React 18, Vite, React Router v6, Context + useReducer (без Redux), `lucide-react`.
-Стили: **CSS Modules + CSS-переменные**. Дизайн строится на точных токенах (цвета, радиусы, `blur`), которые лежат в `:root` (`src/styles/global.css`).
-Сложные эффекты (градиентные обводки, свечение, размытые пятна) пишутся на чистом CSS без цепочек utility-классов, а стили каждого компонента изолированы.
-
-## Расчёт цены (`src/utils/pricing.js`)
-
-- **База** = сумма по шагам между рангами `цена_за_шаг × множитель`. Множитель шага растёт от 1.0 (первый шаг) до 1.6 (последний).
-- **Опции** добавляют процент к базе: дуо +35%, стрим +15%, экспресс +25%, выбор героев +10%.
-- **Промокод** вычитается из итога: `BOOST15` −15%, `START20` −20%, `CYBER10` −10% (проверяются срок действия и существование).
-- **Срок**: 4–6 часов на шаг, −30% при «Экспресс».
-- Желаемый срок («Без спешки», 24 часа и т. д.) цену не меняет, он виден бустеру.
-
-## Роли и маршруты
-
-| Маршрут      | Доступ                      |
-|--------------|-----------------------------|
-| `/`, `/login`, `/promo`, `/reviews` | все |
-| `/order`     | клиент                      |
-| `/dashboard` | клиент, бустер              |
-| `/admin`     | админ                       |
-
-Защита: `ProtectedRoute`. Гость перенаправляется на `/login` и после входа возвращается туда, откуда пришёл (вместе с параметрами `?game=` и `?promo=`).
-
-## Структура
-
-```
-src/
-  components/  Navbar, Footer, Layout, Button, Card, Field, Tabs, Toggle, Modal, ConfirmDialog,
-               Toast, ProgressBar, Timeline, OrderCard, ReviewCard, StarRating, Badge,
-               EmptyState, Skeleton, Spinner, ProtectedRoute, ErrorBoundary
-  pages/       Home, Login, Promo, Reviews, OrderForm, Dashboard (+ dashboard/), Admin (+ admin/), NotFound
-  context/     AuthContext, OrdersContext, ToastContext
-  hooks/       useAuth, useOrders, useToast, useForm, useReviews, usePromos, usePersistentReducer, useDelayedReady
-  data/        games, reviews, promos, options, users, orders, constants
-  utils/       pricing, validation, format, storage, access, clipboard, delay, id, promos, reviews
+```bash
+npm run build
+npm run preview
 ```
 
-## Ключи localStorage
+## Что убрано
 
-Все ключи с префиксом `bestboost:`: `auth` (пользователи и сессия), `orders`, `reviews`, `promos`.
-Пароли в демо хранятся открытым текстом, в реальном проекте так делать нельзя.
+- Страницы входа, акций, полного списка отзывов, оформления заказа, личного кабинета и админ-панели.
+- Маршрутизация между страницами и меню переходов.
+- Авторизация, роли пользователей и управление заказами.
+
+Кнопки на главной странице, ведущие к отсутствующим разделам, заменены на прокрутку к соответствующим блокам главной страницы. Переключение игр и расчёт демонстрационной стоимости сохранены.

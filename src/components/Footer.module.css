@@ -1,0 +1,90 @@
+.footer {
+  margin-top: 80px;
+  padding-top: 48px;
+  background: rgba(11, 13, 17, 0.8);
+  border-top: 1px solid var(--border);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding-bottom: 36px;
+}
+
+@media (min-width: 768px) {
+  .grid { grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; }
+}
+
+.brand { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+
+.logoMark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--gradient);
+}
+
+.logoText { font-family: var(--font-heading); font-weight: 800; font-size: 18px; letter-spacing: -0.03em; }
+
+.about { max-width: 420px; font-size: 14px; color: var(--text-muted); }
+
+.safe {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--teal-bright);
+  background: rgba(4, 168, 170, 0.1);
+  border: 1px solid rgba(4, 168, 170, 0.3);
+  border-radius: 999px;
+}
+
+.col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--text-muted); }
+.col a { color: var(--text-muted); text-decoration: none; width: fit-content; transition: color 0.2s; }
+.col a:hover { color: #fff; }
+.colTitle { margin-bottom: 4px; font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: 0; }
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 20px;
+  padding-bottom: 28px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 640px) {
+  .bottom { flex-direction: row; align-items: center; }
+}
+
+.reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.reset:hover { color: #fff; border-color: var(--border-strong); }
+
+.resetConfirm {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.5);
+}
