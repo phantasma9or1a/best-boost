@@ -1,0 +1,116 @@
+const ranks = (list) => list.map(([name, en, range]) => ({ name, en, range }));
+
+export const GAMES = [
+  {
+    id: 'cs2',
+    name: 'CS2 (Premier)',
+    short: 'CS2',
+    code: 'CS2',
+    pricePerStep: 600,
+    ranks: ranks([
+      ['Серый', null, '0–4 999'],
+      ['Голубой', null, '5 000–9 999'],
+      ['Синий', null, '10 000–14 999'],
+      ['Фиолетовый', null, '15 000–19 999'],
+      ['Розовый', null, '20 000–24 999'],
+      ['Красный', null, '25 000–29 999'],
+      ['Золотой', null, '30 000+'],
+    ]),
+  },
+  {
+    id: 'dota2',
+    name: 'Dota 2',
+    short: 'Dota 2',
+    code: 'D2',
+    pricePerStep: 550,
+    ranks: ranks([
+      ['Рекрут', 'Herald'],
+      ['Страж', 'Guardian'],
+      ['Рыцарь', 'Crusader'],
+      ['Герой', 'Archon'],
+      ['Легенда', 'Legend'],
+      ['Властелин', 'Ancient'],
+      ['Божество', 'Divine'],
+      ['Титан', 'Immortal'],
+    ]),
+  },
+  {
+    id: 'deadlock',
+    name: 'Deadlock',
+    short: 'Deadlock',
+    code: 'DL',
+    pricePerStep: 650,
+    ranks: ranks([
+      ['Искатель', 'Initiate'],
+      ['Алхимик', 'Alchemist'],
+      ['Чародей', 'Arcanist'],
+      ['Ритуалист', 'Ritualist'],
+      ['Эмиссар', 'Emissary'],
+      ['Архонт', 'Archon'],
+      ['Оракул', 'Oracle'],
+      ['Фантом', 'Phantom'],
+      ['Асцендент', 'Ascendant'],
+      ['Этернус', 'Eternus'],
+    ]),
+  },
+  {
+    id: 'valorant',
+    name: 'Valorant',
+    short: 'Valorant',
+    code: 'VAL',
+    pricePerStep: 500,
+    ranks: ranks([
+      ['Железо', 'Iron'],
+      ['Бронза', 'Bronze'],
+      ['Серебро', 'Silver'],
+      ['Золото', 'Gold'],
+      ['Платина', 'Platinum'],
+      ['Алмаз', 'Diamond'],
+      ['Расцвет', 'Ascendant'],
+      ['Бессмертный', 'Immortal'],
+      ['Радиант', 'Radiant'],
+    ]),
+  },
+  {
+    id: 'lol',
+    name: 'League of Legends',
+    short: 'LoL',
+    code: 'LoL',
+    pricePerStep: 500,
+    ranks: ranks([
+      ['Железо', 'Iron'],
+      ['Бронза', 'Bronze'],
+      ['Серебро', 'Silver'],
+      ['Золото', 'Gold'],
+      ['Платина', 'Platinum'],
+      ['Изумруд', 'Emerald'],
+      ['Алмаз', 'Diamond'],
+      ['Мастер', 'Master'],
+      ['Грандмастер', 'Grandmaster'],
+      ['Претендент', 'Challenger'],
+    ]),
+  },
+  {
+    id: 'apex',
+    name: 'Apex Legends',
+    short: 'Apex',
+    code: 'APX',
+    pricePerStep: 550,
+    ranks: ranks([
+      ['Новичок', 'Rookie'],
+      ['Бронза', 'Bronze'],
+      ['Серебро', 'Silver'],
+      ['Золото', 'Gold'],
+      ['Платина', 'Platinum'],
+      ['Алмаз', 'Diamond'],
+      ['Мастер', 'Master'],
+      ['Высший хищник', 'Apex Predator'],
+    ]),
+  },
+];
+
+export const getGameById = (id) => GAMES.find((g) => g.id === id) || null;
+
+/** Индекс ранга по названию (или -1). */
+export const getRankIndex = (game, rankName) =>
+  game ? game.ranks.findIndex((r) => r.name === rankName) : -1;

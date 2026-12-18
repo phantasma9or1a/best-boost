@@ -1,0 +1,92 @@
+.field { display: flex; flex-direction: column; gap: 8px; }
+
+.label { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.control:hover { border-color: var(--border-strong); }
+
+.control:focus-within {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--teal-bright);
+  box-shadow: 0 0 0 3px rgba(4, 168, 170, 0.18);
+}
+
+.invalid,
+.invalid:hover,
+.invalid:focus-within {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.icon { flex-shrink: 0; color: var(--text-muted); }
+.control:focus-within .icon { color: var(--teal-bright); }
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0;
+  font-size: 15px;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.input::placeholder { color: #5b6270; }
+
+/* Автозаполнение браузера не должно красить поле в белый */
+.input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+}
+.toggle:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+.error { font-size: 13px; color: #fca5a5; }
+.hint { font-size: 13px; color: var(--text-muted); }
+
+/* select и textarea */
+.select {
+  padding-right: 4px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  text-overflow: ellipsis;
+}
+.select option { color: #fff; background: #10131a; }
+.chevron { flex-shrink: 0; color: var(--text-muted); pointer-events: none; }
+
+.multiline { align-items: flex-start; }
+.multiline .icon { margin-top: 15px; }
+.multiline .input {
+  height: auto;
+  min-height: 96px;
+  padding: 13px 0;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.input { color-scheme: dark; }

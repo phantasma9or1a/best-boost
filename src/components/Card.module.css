@@ -1,0 +1,25 @@
+.card {
+  position: relative;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.p_none { padding: 0; }
+.p_sm { padding: 16px; }
+.p_md { padding: 24px; }
+.p_lg { padding: 28px; }
+
+@media (min-width: 640px) {
+  .p_lg { padding: 40px; }
+}
+
+/* Подъём и подсветка границы при наведении */
+.hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 0, 106, 0.5);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(230, 0, 106, 0.12);
+}

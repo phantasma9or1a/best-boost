@@ -1,0 +1,97 @@
+.container {
+  position: fixed;
+  z-index: 1000;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+/* На странице заказа внизу экрана закреплена панель с ценой */
+:global(body.has-bottom-bar) .container { bottom: 88px; }
+
+@media (min-width: 640px) {
+  .container {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    width: 380px;
+  }
+}
+
+.toast {
+  --tone: var(--teal-bright);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 14px 16px 16px;
+  background: rgba(16, 19, 26, 0.92);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--tone);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  pointer-events: auto;
+  animation: toastIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+.success { --tone: var(--teal-bright); }
+.error { --tone: var(--danger); }
+.warning { --tone: var(--warning); }
+.info { --tone: var(--magenta); }
+
+.icon { flex-shrink: 0; margin-top: 1px; color: var(--tone); }
+
+.message {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text-muted);
+  transition: color 0.2s, background 0.2s;
+}
+.close:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+.timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--tone);
+  transform-origin: left;
+  animation: timer var(--duration) linear forwards;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes timer {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (min-width: 960px) {
+  :global(body.has-bottom-bar) .container { bottom: 24px; }
+}
