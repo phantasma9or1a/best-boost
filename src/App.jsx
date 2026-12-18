@@ -1,20 +1,33 @@
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import Home from './pages/Home';
+import { lazy } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
+import ToastContainer from './components/Toast';
+
+const Home = lazy(() => import('./pages/Home'));
+const Login = lazy(() => import('./pages/Login'));
+const Promo = lazy(() => import('./pages/Promo'));
+const Reviews = lazy(() => import('./pages/Reviews'));
+const OrderForm = lazy(() => import('./pages/OrderForm'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Admin = lazy(() => import('./pages/Admin'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
   return (
-    <div className="app-shell">
-      <div className="ambient" aria-hidden="true">
-        <span className="ambient-blob ambient-magenta" />
-        <span className="ambient-blob ambient-teal" />
-        <span className="ambient-grid" />
-      </div>
-      <Navbar />
-      <main id="main" className="app-main">
-        <Home />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="login" element={<Login />} />
+          <Route path="promo" element={<Promo />} />
+          <Route path="reviews" element={<Reviews />} />
+          <Route path="order" element={<OrderForm />} />
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="admin" element={<Admin />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+      <ToastContainer />
+    </>
   );
 }

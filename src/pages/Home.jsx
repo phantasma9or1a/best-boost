@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Activity,
   BadgeCheck,
@@ -92,11 +93,11 @@ export default function Home() {
             времени. CS2, Dota 2, Deadlock, Valorant, League of Legends и Apex Legends.
           </p>
           <div className={styles.heroActions}>
-            <Button href="#games" size="lg" icon={Calculator}>
+            <Button to="/order" size="lg" icon={Calculator}>
               Заказать буст
             </Button>
-            <Button href="#advantages" size="lg" variant="secondary" icon={Percent}>
-              Почему выбирают нас
+            <Button to="/promo" size="lg" variant="secondary" icon={Percent}>
+              Смотреть акции
             </Button>
           </div>
           <dl className={styles.stats}>
@@ -145,7 +146,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Выбор игры ---------- */}
-      <section id="games" className={`container ${styles.section}`} aria-labelledby="games-title">
+      <section className={`container ${styles.section}`} aria-labelledby="games-title">
         <div className={styles.head}>
           <h2 id="games-title">Выберите игру</h2>
           <p>Нажмите на игру, чтобы увидеть шкалу рангов и перейти в калькулятор.</p>
@@ -193,7 +194,7 @@ export default function Home() {
           <div className={styles.detailSide}>
             <span className={styles.liveLabel}>Весь путь от низшего до высшего ранга</span>
             <span className={`${styles.detailPrice} tabular`}>{formatCurrency(fullPath)}</span>
-            <Button href="#games" icon={Calculator} fullWidth>
+            <Button to={`/order?game=${selected.id}`} icon={Calculator} fullWidth>
               Рассчитать для {selected.short}
             </Button>
           </div>
@@ -223,7 +224,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Преимущества ---------- */}
-      <section id="advantages" className={`container ${styles.section}`} aria-labelledby="adv-title">
+      <section className={`container ${styles.section}`} aria-labelledby="adv-title">
         <div className={styles.head}>
           <h2 id="adv-title">Почему выбирают Best Boost</h2>
         </div>
@@ -241,15 +242,15 @@ export default function Home() {
       </section>
 
       {/* ---------- Отзывы ---------- */}
-      <section id="reviews-list" className={`container ${styles.section}`} aria-labelledby="rev-title">
+      <section className={`container ${styles.section}`} aria-labelledby="rev-title">
         <div className={`${styles.head} ${styles.headRow}`}>
           <div>
             <h2 id="rev-title">Что говорят клиенты</h2>
             <p>Последние отзывы о выполненных заказах.</p>
           </div>
-          <a href="#reviews-list" className={styles.link}>
-            К отзывам
-          </a>
+          <Link to="/reviews" className={styles.link}>
+            Все отзывы
+          </Link>
         </div>
         <div className={styles.reviews}>
           {latest.map((review) => (
@@ -267,7 +268,7 @@ export default function Home() {
               С промокодом <strong className="tabular">START20</strong> первый заказ дешевле на 20%.
             </p>
           </div>
-          <Button href="#games" size="lg" icon={Calculator}>
+          <Button to="/order" size="lg" icon={Calculator}>
             Заказать буст
           </Button>
         </div>

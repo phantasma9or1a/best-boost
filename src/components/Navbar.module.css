@@ -251,9 +251,3 @@
   .burger { display: none; }
   .mobile { display: none; }
 }
-
-.homeLabel {
-  color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 500;
-}

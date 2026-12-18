@@ -1,0 +1,21 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: 64px;
+  text-align: center;
+}
+
+.code {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(5rem, 22vw, 10rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--magenta-text);
+  filter: drop-shadow(0 0 40px rgba(230, 0, 106, 0.35));
+}
+
+.title { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+.text { margin-bottom: 12px; color: var(--text-muted); }

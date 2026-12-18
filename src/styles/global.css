@@ -195,21 +195,3 @@ button { cursor: pointer; }
 .read-only-page input,
 .read-only-page select,
 .read-only-page textarea { opacity: .72; }
-
-/* Оболочка версии только с главной страницей */
-.app-shell {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  isolation: isolate;
-  overflow-x: clip;
-}
-.app-main { flex: 1; padding-top: 32px; }
-.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
-.ambient-blob { position: absolute; border-radius: 50%; filter: blur(140px); }
-.ambient-magenta { top: -160px; left: -180px; width: 560px; height: 560px; background: radial-gradient(circle, #e6006a 0%, transparent 70%); opacity: .5; }
-.ambient-teal { right: -200px; bottom: -220px; width: 640px; height: 640px; background: radial-gradient(circle, #027c7d 0%, transparent 70%); opacity: .55; }
-.ambient-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%); }
-.homeLabel { color: var(--text-muted); font-size: .9rem; }
-@media (max-width: 639px) { .ambient-magenta { width: 380px; height: 380px; } .ambient-teal { width: 420px; height: 420px; } }

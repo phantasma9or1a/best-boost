@@ -1,0 +1,121 @@
+.page { display: flex; flex-direction: column; gap: 24px; }
+.header h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.header p { margin-top: 6px; color: var(--text-muted); }
+
+.panel { display: flex; flex-direction: column; gap: 16px; }
+
+/* Панель фильтров */
+.toolbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: end; }
+.found { font-size: 14px; color: var(--text-muted); }
+.found b { color: #fff; }
+
+/* Таблицы */
+.tableWrap {
+  overflow-x: auto;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
+.wide { min-width: 1080px; }
+
+.table th {
+  padding: 14px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.table td { padding: 14px 16px; vertical-align: middle; border-bottom: 1px solid var(--border); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr { transition: background 0.2s; }
+.table tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+
+.me { background: rgba(4, 168, 170, 0.06); }
+.rowBlocked { opacity: 0.65; }
+
+.person { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  background: rgba(4, 168, 170, 0.16);
+  border: 1px solid rgba(4, 168, 170, 0.4);
+  border-radius: 50%;
+}
+
+.personText { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub { font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.num { font-weight: 700; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.price { font-family: var(--font-heading); font-weight: 800; white-space: nowrap; }
+.muted { color: var(--text-muted); }
+.clamp { max-width: 380px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #d1d5db; }
+.progress { min-width: 110px; }
+
+/* Компактный select в таблице */
+.mini {
+  width: 100%;
+  min-width: 140px;
+  height: 38px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: #fff;
+  color-scheme: dark;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.mini:hover { border-color: var(--border-strong); }
+.mini:focus { outline: 0; border-color: var(--teal-bright); box-shadow: 0 0 0 3px rgba(4, 168, 170, 0.18); }
+.mini:disabled { opacity: 0.5; cursor: not-allowed; }
+.mini option { color: #fff; background: #10131a; }
+
+.cellActions { display: flex; gap: 8px; }
+
+.iconBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 10px;
+  transition: background 0.2s, border-color 0.2s;
+}
+.iconBtn:hover { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.7); }
+
+/* Форма акции */
+.promoForm { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.formTitle { margin-bottom: 16px; font-size: 1.2rem; }
+.codeText { font-family: var(--font-heading); font-weight: 800; letter-spacing: 0.05em; }
+
+@media (min-width: 640px) {
+  .toolbar { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .promoForm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .span2 { grid-column: span 2; }
+}
+
+@media (min-width: 960px) {
+  .promoForm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .span2 { grid-column: span 2; }
+}
